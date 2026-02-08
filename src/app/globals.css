@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  /* Colors */
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-border: var(--border);
+
+  /* Fonts */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+
+  /* Animations */
+  --animate-fade-up: fade-up 0.5s ease-out forwards;
+  --animate-fade-in: fade-in 0.5s ease-out forwards;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+}
+
+:root {
+  /* Light Mode */
+  --background: #F7FAFB;
+  --surface: #FFFFFF;
+  --foreground: #0F172A;
+  --primary: #1F6F78;
+  --primary-hover: #185A61;
+  --secondary-foreground: #5B6B73;
+  --border: #E6EEF1;
+}
+
+.dark {
+  /* Dark Mode */
+  --background: #07171B;
+  --surface: #0D2B33;
+  --foreground: #E6FBF8;
+  --primary: #5FD1C2;
+  --primary-hover: #4EB8AA;
+  /* Calculated hover for dark mode primary */
+  --secondary-foreground: #94A3B8;
+  /* Lighter secondary text for dark mode contrast */
+  --border: #12343C;
+}
+
+/* Base Styles */
+@layer base {
+  body {
+    @apply bg-background text-foreground antialiased selection:bg-primary/20 selection:text-primary;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  /* Reduce motion */
+  @media (prefers-reduced-motion: reduce) {
+    * {
+      @apply animate-none scroll-auto transition-none;
+    }
+  }
+}
+
+/* Utilities */
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
